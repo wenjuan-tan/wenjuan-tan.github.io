@@ -19,8 +19,8 @@ jobs:
     steps:
       - name: Download complete static homepage
         run: |
-          curl --fail --location --retry 3 'https://cv-to-tex-craft.lovable.app/__l5e/assets-v1/97f7478e-d88d-4c08-98c9-43a68ec79c06/github-pages-site.zip' -o /tmp/site.zip
-          echo '4e21749c2f1c83fea2a24438db590c5f0d084c218c3c7216af35338eec73681d  /tmp/site.zip' | sha256sum --check
+          curl --fail --location --retry 3 'https://cv-to-tex-craft.lovable.app/__l5e/assets-v1/3eaf51f1-5e04-44c0-8ddf-c57b8e928cdd/github-pages-site.zip' -o /tmp/site.zip
+          echo 'e14f0827df3149283e625d01e47eed329160f59ebccc8a4bd56b851f02ef962b  /tmp/site.zip' | sha256sum --check
           mkdir -p site
           unzip -q /tmp/site.zip -d site
           rm -f site/README.md
