@@ -1,0 +1,35 @@
+name: Publish academic homepage
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download complete static homepage
+        run: |
+          curl --fail --location --retry 3 'https://cv-to-tex-craft.lovable.app/__l5e/assets-v1/97f7478e-d88d-4c08-98c9-43a68ec79c06/github-pages-site.zip' -o /tmp/site.zip
+          echo '4e21749c2f1c83fea2a24438db590c5f0d084c218c3c7216af35338eec73681d  /tmp/site.zip' | sha256sum --check
+          mkdir -p site
+          unzip -q /tmp/site.zip -d site
+          rm -f site/README.md
+          test -s site/index.html
+          test -s site/assets/HBDrug3D.pdf
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
