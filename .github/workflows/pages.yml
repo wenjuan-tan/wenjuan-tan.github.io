@@ -30,6 +30,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: Wait for GitHub to register the homepage files
+        run: sleep 20
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
