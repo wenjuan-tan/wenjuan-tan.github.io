@@ -19,12 +19,13 @@ jobs:
     steps:
       - name: Download complete static homepage
         run: |
-          curl --fail --location --retry 3 'https://cv-to-tex-craft.lovable.app/__l5e/assets-v1/197e6caf-6d8e-433b-85e6-82ce6b53817c/github-pages-site-hbfig.zip' -o /tmp/site.zip
-          echo '39c36e2e3372b5bba8132141ec38b677004c271a73be4433f2f86fe92b0c5f1d  /tmp/site.zip' | sha256sum --check
+          curl --fail --location --retry 3 'https://cv-to-tex-craft.lovable.app/__l5e/assets-v1/41069435-cdf4-46f8-a1f5-c247ce2ce1c4/github-pages-site-analytics.zip' -o /tmp/site.zip
+          echo '85ad81d4308bad01e4109eacd5852884b33e6d376d6e781aeb2b3cb1aeebbb66  /tmp/site.zip' | sha256sum --check
           mkdir -p site
           unzip -q /tmp/site.zip -d site
           rm -f site/README.md
           test -s site/index.html
+          test -s site/google-analytics.js
           test -s site/assets/HBDrug3D.pdf
           test -s site/assets/Wenjuan-Tan-CV-v75.pdf
           test -s site/sitemap.xml
